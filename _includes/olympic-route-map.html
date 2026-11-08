@@ -1,0 +1,41 @@
+<!-- Olympic Peninsula route map (Leaflet + OpenStreetMap tiles). Route lines from OSRM, Nov 2026. -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+<div class="op-map">
+<style>
+.op-map{margin:2em 0;--thu:#5B6B7A;--fri:#2F7256;--sat:#C4701F}
+.op-map ul.op-stats{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:0 0 10px}
+.op-map ul.op-stats li{background:#fff;border:1px solid #DDE4E7;border-radius:3px;padding:4px 10px;margin:0;font-size:13px}
+.op-map ul.op-stats b{font-variant-numeric:tabular-nums}
+.op-map #op-leaflet{height:460px;border:1px solid #DDE4E7;border-radius:4px}
+.op-map .op-legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;margin-top:8px;color:#4A5A66}
+.op-map .op-legend i{display:inline-block;width:18px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.op-pin{width:24px;height:24px;border-radius:50%;color:#fff;font:600 12px/24px system-ui,sans-serif;text-align:center;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.35)}
+@media (max-width:600px){.op-map #op-leaflet{height:360px}}
+</style>
+<ul class="op-stats">
+  <li><b>3</b> days</li><li><b>~500</b> miles</li><li><b>12</b> stops</li><li><b>2</b> passport stamps</li>
+</ul>
+<div id="op-leaflet" role="img" aria-label="Map of the route around the Olympic Peninsula"></div>
+<div class="op-legend">
+  <span><i style="background:var(--thu)"></i>Thu: Sea-Tac to Port Angeles</span>
+  <span><i style="background:var(--fri)"></i>Fri: Elwha, Lake Crescent, Sol Duc, Rialto</span>
+  <span><i style="background:var(--sat)"></i>Sat: Hoh, Ruby Beach, Kalaloch, Sea-Tac</span>
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+(function(){
+  var POLY={"thu": "_qq`H~~liVliCZhCm}@hiRts@xsNtdG`G|kJleApfIw[~mHgiCpwByOruCo|B`kCpcA}|@l|@ghB{jBzyCq|PjnJesTzl@uqHdjFrHjaFwtCwuDo|Ij`G}wHqi@qv@ekBquOu|BxXsgBhcA{Z}Eot@ucCjkBmlFoVclCos@gmE{nEmw@hcBq_BbeOidGx|OujDzbPe_Hll@avC{nD}}CjlBgx@hdPlxDrlFktF`cHkcAlaDk`Dtmm@i}@j_EdTtx@ue@dTtRlnFqcA|`E", "fri": "a{tdHpejpVfbAzt@gIjlAlp@xrNzbAzpDrm@jAnjAvgB~g@wOlmB|jBfoAlPrNq[sNp[cq@{NuhAy^{aAulA_ShTpNvpCyn@hlFaPzsG}sArcGzK|dBm\\z~@ya@xeGGzdAnPuD~[oa@am@rh@v|@yeMb]b_@`b@ntEjmBxtAA~_BdIqz@xl@x|A_S~hCzSvpDedD~jRp{@rjGf{AgnAxTaeCrgAquCl}Ee~Epo@qwA|gBgiAn`CghGo`CfhG}gBfiAqo@pwAm}Ed~EsgApuCqc@x_DioAfq@ya@osE}U{s@eI`QpXnxBf\\~gT|k@`nGmFl}Ioq@`vPvQ~fDxp@j~@`^zcBiHloCjhArqCx_CrzAjvDm@xxAfmAdlAnDbZhpFfr@~u@rQt_AxeA`L|lAluCz~AvdHa[|dBsDpaIkZtbCpLjyAqLkyAjZubClDw~Hf[wgBypCsjKi\\_q@cfAgLghAoeCfG}qAk]}lCbiAwjBpk@fM", "sat": "}|scHdsevVxs@uLbgAbqC~eEolDxMw|CbqEqyC~jAadHvlC_dCgn@_fCpjBmmM}HwpIvz@w_Ca}AuaPyfFc~LxfFb~Lb}AnbPyz@|~B`IjoI{fBpxOnaAv`AfhAkyAznDjPj@hpCflEboHrnDxaN~dA|iAvqRkxFvyI{lBh}AclCjaCqO`J{dAo}CsxIldA{lKreDc_H|rDitSjVugC_u@_gQt_CwgChVwhElvEuTjtJl{EjrNmBrlFn}BrkCjnFzsCegB`fCglKlmA{}@hnDvqB`oHln@fnB|xCjqI_bBjaBu_Axe@_oBbbBsMhI}_Ihc@mi@}lAkiHpdA{jGgNegWigDelVnYe{K_|BmkLsgCgrCugBooH`~@odDqyAk{N~cDuxLst@shHskBorF~gFoxTwtAksBgkAg}Ka|@qeBcfAe_Qi_D{hQ_hBgrHaqH_bP}rB}lBcbImb@cxAukWgpNw}FotVtK"}, STOPS=[[1, "Sea-Tac (Avis)", "Thu & Sat", 47.4448, -122.2963, "thu"], [2, "Poulsbo", "Thu", 47.7357, -122.6463, "thu"], [3, "Port Angeles", "Thu night", 48.117, -123.429, "thu"], [4, "Madison Falls", "Fri", 48.0405, -123.5903, "fri"], [5, "Devil's Punchbowl", "Fri", 48.092, -123.804, "fri"], [6, "Marymere Falls & Lake Crescent Lodge", "Fri", 48.0577, -123.798, "fri"], [7, "Sol Duc Falls & Ancient Groves", "Fri", 47.9519, -123.8357, "fri"], [8, "Rialto Beach", "Fri sunset", 47.921, -124.639, "fri"], [9, "Forks", "Fri night", 47.9483, -124.3882, "fri"], [10, "Hoh Rain Forest", "Sat dawn", 47.8603, -123.9347, "sat"], [11, "Ruby Beach", "Sat", 47.7106, -124.4148, "sat"], [12, "Kalaloch Tree of Life", "Sat", 47.6097, -124.3739, "sat"]];
+  var COLORS={thu:"#5B6B7A",fri:"#2F7256",sat:"#C4701F"};
+  function decode(s){var i=0,lat=0,lng=0,out=[];while(i<s.length){var b,sh=0,r=0;do{b=s.charCodeAt(i++)-63;r|=(b&31)<<sh;sh+=5}while(b>=32);lat+=(r&1)?~(r>>1):(r>>1);sh=0;r=0;do{b=s.charCodeAt(i++)-63;r|=(b&31)<<sh;sh+=5}while(b>=32);lng+=(r&1)?~(r>>1):(r>>1);out.push([lat/1e5,lng/1e5])}return out}
+  var map=L.map("op-leaflet",{scrollWheelZoom:false});
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
+  var all=[];
+  ["thu","fri","sat"].forEach(function(d){var pts=decode(POLY[d]);all=all.concat(pts);L.polyline(pts,{color:COLORS[d],weight:4,opacity:.85}).addTo(map)});
+  STOPS.forEach(function(s){
+    var icon=L.divIcon({className:"",html:'<div class="op-pin" style="background:'+COLORS[s[5]]+'">'+s[0]+'</div>',iconSize:[24,24],iconAnchor:[12,12]});
+    L.marker([s[3],s[4]],{icon:icon,title:s[1]}).addTo(map).bindPopup("<b>"+s[0]+". "+s[1]+"</b><br>"+s[2]);
+  });
+  map.fitBounds(L.latLngBounds(all),{padding:[20,20]});
+})();
+</script>

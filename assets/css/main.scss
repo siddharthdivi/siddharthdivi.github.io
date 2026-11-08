@@ -81,6 +81,24 @@
   color: #555;
 }
 
+/* Uniform tiles: crops thumbnails to 4:3 so mixed portrait/landscape rows line up.
+   The lightbox still opens the full, uncropped photo. */
+.photo-gallery--uniform figure {
+  display: flex;
+  flex-direction: column;
+}
+
+.photo-gallery--uniform img {
+  aspect-ratio: 4 / 3;
+  height: auto;
+  object-fit: cover;
+}
+
+.photo-gallery--uniform figcaption {
+  padding: 0.4rem 0.6rem 0.6rem;
+  margin-top: 0;
+}
+
 /* Clean Hero Section */
 .hero {
   position: relative;

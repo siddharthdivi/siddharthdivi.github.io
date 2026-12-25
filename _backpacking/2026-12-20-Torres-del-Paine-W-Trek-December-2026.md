@@ -479,6 +479,12 @@ The trek itself (refugios, meals, kayak, transport and park entry) came to about
 - **Check the CONAF trail cutoff times** for Base Torres and Británico before you go.
 - **Carry some cash** for the park shuttle and small things. Cards work almost everywhere else.
 
+## Route Map
+
+My full GPS track for the five days, recorded on AllTrails, side trips included.
+
+[View my W Trek recording on AllTrails](https://www.alltrails.com/explore/recording/afternoon-backpack-trip-at-torres-del-paine-w-trek-37adb2f){: .btn .btn--primary}
+
 ## Trip Details
 
 **Duration**: December 13–22, 2026 (trek December 16–20, 4 nights on the trail)  

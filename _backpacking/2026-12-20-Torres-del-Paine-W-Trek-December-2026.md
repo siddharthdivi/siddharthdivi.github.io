@@ -483,6 +483,10 @@ The trek itself (refugios, meals, kayak, transport and park entry) came to about
 
 My full GPS track for the five days, recorded on AllTrails, side trips included.
 
+<div class="video-container" style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: 100%; margin: 2em 0;">
+  <iframe class="alltrails" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;" src="https://www.alltrails.com/widget/recording/afternoon-backpack-trip-at-torres-del-paine-w-trek-37adb2f?u=i&sh=bhvohd" frameborder="0" scrolling="no" marginheight="0" marginwidth="0" title="My Torres del Paine W Trek recording on AllTrails"></iframe>
+</div>
+
 [View my W Trek recording on AllTrails](https://www.alltrails.com/explore/recording/afternoon-backpack-trip-at-torres-del-paine-w-trek-37adb2f){: .btn .btn--primary}
 
 ## Trip Details
